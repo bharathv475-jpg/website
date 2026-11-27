@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Tax Connect — Digital House Tax Portal | VTU Societal Project (1BCP308)</title>
+  <meta name="description" content="Digital House Tax Collection Prototype featuring Glassmorphism UI/UX. Mapped to SDG 9, 11, 16 and PO2-PO11 for VTU 1BCP308.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310B981'><path d='M12 2L2 9.5V20C2 21.1 2.9 22 4 22H20C21.1 22 22 21.1 22 20V9.5L12 2ZM12 4.5L19 10.5V20H5V10.5L12 4.5ZM11 11H13V17H11V11ZM11 8H13V10H11V8Z'/></svg>">
+</head>
+<body>
+
+  <!-- Ambient Light Orbs & Mesh Canvas Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="grid-mesh-pattern"></div>
+  </div>
+
+  <!-- Master Application Container -->
+  <div class="app-container">
+
+    <!-- Pure CSS State Machine Radio Inputs -->
+    <input type="radio" name="screen_nav" id="nav-s1" class="sr-only" checked aria-hidden="true">
+    <input type="radio" name="screen_nav" id="nav-s2" class="sr-only" aria-hidden="true">
+    <input type="radio" name="screen_nav" id="nav-s3" class="sr-only" aria-hidden="true">
+    <input type="radio" name="screen_nav" id="nav-s4" class="sr-only" aria-hidden="true">
+
+    <!-- Bilingual Language Toggle Checkbox -->
+    <input type="checkbox" id="toggle-lang" class="sr-only" aria-hidden="true">
+
+    <!-- VTU Academic & SDG Alignment Modal Toggle Checkbox -->
+    <input type="checkbox" id="toggle-vtu-modal" class="sr-only" aria-hidden="true">
+
+    <!-- ====================================================================
+         TOP NAVIGATION BAR (FLOATING GLASS STRIP)
+         ==================================================================== -->
+    <header class="top-navbar" role="banner">
+      <!-- Left: Civic Emblem & Portal Title -->
+      <div class="brand-section">
+        <div class="brand-emblem" title="State Civic & Municipal Portal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+            <path d="M9 21v-5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5"/>
+          </svg>
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-title">
+            <span class="lang-en">E-Tax Connect</span>
+            <span class="lang-kn">ಇ-ತೆರಿಗೆ ಸಂಪರ್ಕ</span>
+            <span class="brand-title-tag">Portal 2.0</span>
+          </div>
+          <div class="brand-sub">
+            <span class="lang-en">Directorate of Municipal Administration & Gram Panchayat</span>
+            <span class="lang-kn">ಪೌರಾಡಳಿತ ನಿರ್ದೇಶನಾಲಯ ಮತ್ತು ಗ್ರಾಮ ಪಂಚಾಯತ್</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Academic Project Badge (Opens VTU Info Modal) -->
+      <label for="toggle-vtu-modal" class="academic-pill" title="Click to view VTU Project Alignment & SDG Mapping">
+        <span class="pill-dot"></span>
+        <span>VTU 1BCP308 • Sl. No. 21 | SDGs 9, 11, 16</span>
+      </label>
+
+      <!-- Right: Language Toggle & Quick Track Receipt -->
+      <div class="nav-actions">
+        <!-- Bilingual Pill Toggle -->
+        <div class="lang-toggle-wrap">
+          <label for="toggle-lang" class="lang-btn lang-btn-en" title="Switch language">English</label>
+          <label for="toggle-lang" class="lang-btn lang-btn-kn" title="ಭಾಷೆ ಬದಲಿಸಿ">ಕನ್ನಡ</label>
+        </div>
+
+        <!-- Quick Track Receipt (Jump to Receipt Screen) -->
+        <label for="nav-s4" class="btn-nav-track" title="Verify or view previous tax receipt">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span class="lang-en">Track Receipt</span>
+          <span class="lang-kn">ರಶೀದಿ ಪರಿಶೀಲನೆ</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         STEPPER / BREADCRUMB STRIP (INTERACTIVE PRESENTATION NAVIGATION)
+         ==================================================================== -->
+    <nav class="stepper-nav" aria-label="Prototype Workflow Steps">
+      <div class="stepper-track">
+        <label for="nav-s1" class="step-item step-1" title="Go to Screen 1: Citizen Lookup">
+          <span class="step-num">1</span>
+          <span class="lang-en">Lookup</span>
+          <span class="lang-kn">ಹುಡುಕಾಟ</span>
+        </label>
+        <span class="step-sep"></span>
+        <label for="nav-s2" class="step-item step-2" title="Go to Screen 2: Tax Breakdown">
+          <span class="step-num">2</span>
+          <span class="lang-en">Assessment</span>
+          <span class="lang-kn">ತೆರಿಗೆ ವಿವರ</span>
+        </label>
+        <span class="step-sep"></span>
+        <label for="nav-s3" class="step-item step-3" title="Go to Screen 3: UPI Payment">
+          <span class="step-num">3</span>
+          <span class="lang-en">UPI Payment</span>
+          <span class="lang-kn">ಪಾವತಿ ಗೇಟ್‌ವೇ</span>
+        </label>
+        <span class="step-sep"></span>
+        <label for="nav-s4" class="step-item step-4" title="Go to Screen 4: Receipt & Feedback">
+          <span class="step-num">4</span>
+          <span class="lang-en">E-Receipt</span>
+          <span class="lang-kn">ರಶೀದಿ & ಪ್ರತಿಕ್ರಿಯೆ</span>
+        </label>
+      </div>
+    </nav>
+
+    <!-- ====================================================================
+         MAIN VIEWPORT (4 SCREENS CONTROLLED BY PURE CSS RADIO STATE)
+         ==================================================================== -->
+    <main class="screen-viewport">
+
+      <!-- ================================================================
+           SCREEN 1: CITIZEN LOOKUP & QUICK ACCESS (LANDING VIEW)
+           ================================================================ -->
+      <section class="screen screen-1" aria-label="Citizen Lookup">
+        <div class="hero-header">
+          <div class="hero-pill-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span class="lang-en">Instant Self-Service Civic Portal</span>
+            <span class="lang-kn">ತ್ವರಿತ ನಾಗರಿಕ ಸ್ವಯಂ ಸೇವಾ ಪೋರ್ಟಲ್</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="lang-en">Pay Your House Tax in <span class="gradient-text">60 Seconds</span></span>
+            <span class="lang-kn">ನಿಮ್ಮ ಮನೆಯ ತೆರಿಗೆಯನ್ನು <span class="gradient-text">60 ಸೆಕೆಂಡುಗಳಲ್ಲಿ</span> ಪಾವತಿಸಿ</span>
+          </h1>
+          <p class="hero-subtitle">
+            <span class="lang-en">Zero queues. Zero paperwork. Instant official digital receipt.</span>
+            <span class="lang-kn">ಯಾವುದೇ ಸಾಲುಗಳಿಲ್ಲ. ಶೂನ್ಯ ಕಾಗದ ಪತ್ರ. ತಕ್ಷಣದ ಅಧಿಕೃತ ಡಿಜಿಟಲ್ ರಶೀದಿ.</span>
+          </p>
+        </div>
+
+        <!-- Centered Floating Glass Lookup Card -->
+        <div class="glass-card lookup-card">
+          <!-- Segmented Tab Switcher Radio State -->
+          <input type="radio" name="lookup_tab" id="tab-pid" class="sr-only" checked>
+          <input type="radio" name="lookup_tab" id="tab-mobile" class="sr-only">
+
+          <div class="segmented-tab-wrap" role="tablist">
+            <label for="tab-pid" class="tab-label" role="tab">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span class="lang-en">Property ID (PID)</span>
+              <span class="lang-kn">ಆಸ್ತಿ ಐಡಿ (PID)</span>
+            </label>
+            <label for="tab-mobile" class="tab-label" role="tab">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+              <span class="lang-en">Mobile Number</span>
+              <span class="lang-kn">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</span>
+            </label>
+          </div>
+
+          <!-- Panel 1: Property ID Input -->
+          <div class="tab-panel tab-panel-pid">
+            <div class="form-group">
+              <label class="form-label" for="pid-input">
+                <span class="lang-en">Enter 10-Digit Property ID (PID)</span>
+                <span class="lang-kn">10-ಅಂಕಿಯ ಆಸ್ತಿ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ (PID)</span>
+                <span class="brand-title-tag">Active</span>
+              </label>
+              <div class="input-container">
+                <span class="input-icon-left">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <input type="text" id="pid-input" class="glass-input" value="PID-2026-8841" placeholder="e.g. PID-2026-8841" spellcheck="false">
+              </div>
+              <div class="quick-fill-row">
+                <span>Sample records:</span>
+                <span class="quick-pill" title="Click to test PID">PID-2026-8841</span>
+                <span class="quick-pill" title="Click to test PID">PID-2026-5520</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Mobile Number with OTP Input -->
+          <div class="tab-panel tab-panel-mobile">
+            <div class="form-group">
+              <label class="form-label" for="mobile-input">
+                <span class="lang-en">Registered Mobile Number</span>
+                <span class="lang-kn">ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</span>
+              </label>
+              <div class="input-container">
+                <span class="input-icon-left">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <input type="tel" id="mobile-input" class="glass-input" value="+91 98450 22918" placeholder="+91 98450 00000">
+              </div>
+              <div class="quick-fill-row">
+                <span>OTP Auto-verified via Aadhaar-linked citizen profile</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA Button (Advances to Screen 2) -->
+          <label for="nav-s2" class="btn-primary-cta" role="button">
+            <span class="lang-en">Fetch Tax Details →</span>
+            <span class="lang-kn">ತೆರಿಗೆ ವಿವರಗಳನ್ನು ಪಡೆಯಿರಿ →</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </label>
+        </div>
+
+        <!-- Bottom Trust Strip (3 Mini Glass Pills) -->
+        <div class="trust-strip">
+          <div class="trust-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span class="lang-en">256-Bit SSL Encrypted</span>
+            <span class="lang-kn">256-ಬಿಟ್ ಸುರಕ್ಷಿತ ಸಂಪರ್ಕ</span>
+          </div>
+          <div class="trust-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span class="lang-en">Instant UPI Receipt</span>
+            <span class="lang-kn">ತ್ವರಿತ UPI ರಶೀದಿ</span>
+          </div>
+          <div class="trust-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span class="lang-en">Official Civic Database Sync</span>
+            <span class="lang-kn">ಅಧಿಕೃತ ಪಾಲಿಕೆ ದತ್ತಾಂಶ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCREEN 2: PROPERTY SUMMARY & TAX BREAKDOWN (DASHBOARD VIEW)
+           ================================================================ -->
+      <section class="screen screen-2" aria-label="Tax Assessment Summary">
+        <!-- Top Navigation Action (Back Link) -->
+        <div class="screen-nav-header">
+          <label for="nav-s1" class="btn-back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span class="lang-en">Change Property ID</span>
+            <span class="lang-kn">ಆಸ್ತಿ ಸಂಖ್ಯೆ ಬದಲಿಸಿ</span>
+          </label>
+          <span class="dashboard-tag">Assessed on 27-Nov-2026 • Municipal Tax Database</span>
+        </div>
+
+        <!-- Left Column (60%): Property & Owner Profile Glass Card -->
+        <article class="glass-card property-card">
+          <div class="card-header-row">
+            <div class="card-title-group">
+              <h2 class="card-title">
+                <span class="lang-en">Property & Owner Profile</span>
+                <span class="lang-kn">ಆಸ್ತಿ ಮತ್ತು ಮಾಲೀಕರ ವಿವರಗಳು</span>
+              </h2>
+              <span class="card-subtitle">Verified Urban Local Body (ULB) Records</span>
+            </div>
+            <!-- Status Pill (Top Right) -->
+            <div class="status-pill status-pill-pending">
+              <span class="status-dot-amber"></span>
+              <span class="lang-en">Pending for FY 2026–27</span>
+              <span class="lang-kn">2026–27 ನೇ ಸಾಲಿಗೆ ಬಾಕಿ ಇದೆ</span>
+            </div>
+          </div>
+
+          <!-- 2-Column Profile Fields Grid -->
+          <div class="profile-grid">
+            <div class="profile-field">
+              <span class="field-label">
+                <span class="lang-en">Owner Name</span>
+                <span class="lang-kn">ಮಾಲೀಕರ ಹೆಸರು</span>
+              </span>
+              <span class="field-value">Smt. Rajeshwari S. Gowda</span>
+            </div>
+
+            <div class="profile-field">
+              <span class="field-label">
+                <span class="lang-en">Property ID (PID)</span>
+                <span class="lang-kn">ಆಸ್ತಿ ಐಡಿ (PID)</span>
+              </span>
+              <span class="field-value field-value-highlight">PID-2026-8841</span>
+            </div>
+
+            <div class="profile-field">
+              <span class="field-label">
+                <span class="lang-en">Ward / Gram Panchayat</span>
+                <span class="lang-kn">ವಾರ್ಡ್ / ಗ್ರಾಮ ಪಂಚಾಯತ್</span>
+              </span>
+              <span class="field-value">Ward No. 14 — Kuvempu Nagar</span>
+            </div>
+
+            <div class="profile-field">
+              <span class="field-label">
+                <span class="lang-en">Door / Site Number</span>
+                <span class="lang-kn">ಮನೆ / ನಿವೇಶನ ಸಂಖ್ಯೆ</span>
+              </span>
+              <span class="field-value">#42/A, 3rd Cross, 2nd Main</span>
+            </div>
+
+            <div class="profile-field">
+              <span class="field-label">
+                <span class="lang-en">Built-up Area</span>
+                <span class="lang-kn">ನಿರ್ಮಿತ ವಿಸ್ತೀರ್ಣ</span>
+              </span>
+              <span class="field-value">1,200 sq. ft. (RCC Structure)</span>
+            </div>
+
+            <div class="profile-field">
+              <span class="field-label">
+                <span class="lang-en">Usage Type</span>
+                <span class="lang-kn">ಬಳಕೆಯ ವಿಧಾನ</span>
+              </span>
+              <span class="field-value">Residential (Self-Occupied)</span>
+            </div>
+          </div>
+
+          <!-- Compliance Metric Banner (Early Bird Rebate) -->
+          <div class="compliance-banner">
+            <div class="banner-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+            </div>
+            <div class="banner-content">
+              <span class="banner-heading">
+                <span class="lang-en">5% Early Bird Incentive Applied!</span>
+                <span class="lang-kn">5% ಮುಂಗಡ ಪಾವತಿ ರಿಯಾಯಿತಿ ಅನ್ವಯಿಸಲಾಗಿದೆ!</span>
+              </span>
+              <span class="banner-desc">
+                <span class="lang-en">Pay before May 31, 2026 to avail 5% Early Bird Rebate (-₹ 120.00).</span>
+                <span class="lang-kn">ಮೇ 31 ರೊಳಗೆ ಪಾವತಿಸಿ 5% ರಿಯಾಯಿತಿ ಪಡೆಯಿರಿ (-₹ 120.00).</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Column (40%): Itemized Bill & Payment Trigger Glass Card -->
+        <article class="glass-card glass-card-elevated tax-bill-card">
+          <div>
+            <div class="card-header-row">
+              <div class="card-title-group">
+                <h2 class="card-title">
+                  <span class="lang-en">Tax Demand Breakdown</span>
+                  <span class="lang-kn">ತೆರಿಗೆ ವಿಂಗಡಣೆ ವಿವರ</span>
+                </h2>
+                <span class="card-subtitle">Financial Year 2026–2027</span>
+              </div>
+              <span class="receipt-status-pill">Demand Note</span>
+            </div>
+
+            <!-- Itemized Line Items -->
+            <div class="bill-items-list">
+              <div class="bill-item-row">
+                <div class="item-name-group">
+                  <span class="item-name">
+                    <span class="lang-en">Base Property Tax</span>
+                    <span class="lang-kn">ಮೂಲ ಮನೆ ತೆರಿಗೆ</span>
+                  </span>
+                  <span class="item-calc-note">1,200 sq.ft @ ₹2.00 / sq.ft</span>
+                </div>
+                <span class="item-amount">₹ 2,400.00</span>
+              </div>
+
+              <div class="bill-item-row">
+                <div class="item-name-group">
+                  <span class="item-name">
+                    <span class="lang-en">Solid Waste Management Cess</span>
+                    <span class="lang-kn">ಘನ ತ್ಯಾಜ್ಯ ನಿರ್ವಹಣಾ ಶುಲ್ಕ</span>
+                  </span>
+                  <span class="item-calc-note">Clean City Initiative (SDG 11)</span>
+                </div>
+                <span class="item-amount">₹ 300.00</span>
+              </div>
+
+              <div class="bill-item-row">
+                <div class="item-name-group">
+                  <span class="item-name">
+                    <span class="lang-en">Early Bird Rebate (5%)</span>
+                    <span class="lang-kn">ಮುಂಗಡ ಪಾವತಿ ರಿಯಾಯಿತಿ (5%)</span>
+                  </span>
+                  <span class="item-calc-note">Applicable till 31-May-2026</span>
+                </div>
+                <div class="item-discount">
+                  <span class="discount-pill">Saved</span>
+                  <span>- ₹ 120.00</span>
+                </div>
+              </div>
+
+              <div class="bill-item-row">
+                <div class="item-name-group">
+                  <span class="item-name">
+                    <span class="lang-en">Penalties / Arrears</span>
+                    <span class="lang-kn">ದಂಡ ಅಥವಾ ಬಾಕಿ ಮೊತ್ತ</span>
+                  </span>
+                  <span class="item-calc-note">Previous records clean</span>
+                </div>
+                <span class="item-amount">₹ 0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Payable Box (Highlighted Inner Glass) -->
+          <div>
+            <div class="total-payable-box">
+              <div class="total-header">
+                <span class="lang-en">Total Payable Amount</span>
+                <span class="lang-kn">ಒಟ್ಟು ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ</span>
+                <span class="due-date-note">Due: 30-Jun-2026</span>
+              </div>
+              <div class="total-figure">₹ 2,580.00</div>
+              <div class="total-sub">Includes all municipal cess & early payment discount</div>
+            </div>
+
+            <!-- Primary CTA Button (Triggers Screen 3 Modal) -->
+            <label for="nav-s3" class="btn-primary-cta btn-pay-trigger" role="button">
+              <span class="lang-en">Proceed to Pay ₹ 2,580 →</span>
+              <span class="lang-kn">₹ 2,580 ಪಾವತಿಸಲು ಮುಂದುವರಿಯಿರಿ →</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================================================================
+           SCREEN 4: INSTANT RECEIPT & FEEDBACK CAPTURE (CONFIRMATION VIEW)
+           ================================================================ -->
+      <section class="screen screen-4" aria-label="Transaction Confirmation">
+        <!-- Centered Success Glass Card -->
+        <article class="glass-card receipt-confirmation-card">
+          <!-- Animated Checkmark Icon with Glowing Ring -->
+          <div class="success-icon-wrap">
+            <div class="check-ring">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Header & Confirmation Subtext -->
+          <div class="success-header-group">
+            <h1 class="success-title">
+              <span class="lang-en">House Tax Paid Successfully!</span>
+              <span class="lang-kn">ಮನೆ ತೆರಿಗೆ ಯಶಸ್ವಿಯಾಗಿ ಪಾವತಿಸಲಾಗಿದೆ!</span>
+            </h1>
+            <p class="success-sub">
+              <span class="lang-en">Transaction ID: TXN-2026-UPI-992041 • Reference: KMC-REV-8841</span>
+              <span class="lang-kn">ವಹಿವಾಟು ಐಡಿ: TXN-2026-UPI-992041 • ಉಲ್ಲೇಖ: KMC-REV-8841</span>
+            </p>
+          </div>
+
+          <!-- Digital Receipt Preview Box -->
+          <div class="receipt-box" id="official-tax-receipt">
+            <div class="receipt-top-banner">
+              <div>
+                <div class="receipt-agency-title">Directorate of Municipal Administration</div>
+                <div style="font-size: 0.7rem; color: var(--text-dim);">Government of Karnataka • Property Tax Assessment</div>
+              </div>
+              <div class="receipt-status-pill">OFFICIAL E-RECEIPT</div>
+            </div>
+
+            <!-- Receipt Metadata Grid -->
+            <div class="receipt-meta-grid">
+              <div class="receipt-meta-item">
+                <span class="receipt-meta-label">Receipt Number</span>
+                <span class="receipt-meta-value">RCT-992041</span>
+              </div>
+              <div class="receipt-meta-item">
+                <span class="receipt-meta-label">Date & Time Stamp</span>
+                <span class="receipt-meta-value">27-Nov-2026, 08:15 PM</span>
+              </div>
+              <div class="receipt-meta-item">
+                <span class="receipt-meta-label">Property ID (PID)</span>
+                <span class="receipt-meta-value">PID-2026-8841</span>
+              </div>
+              <div class="receipt-meta-item">
+                <span class="receipt-meta-label">Owner Name</span>
+                <span class="receipt-meta-value">Smt. Rajeshwari S. Gowda</span>
+              </div>
+              <div class="receipt-meta-item">
+                <span class="receipt-meta-label">Assessment Period</span>
+                <span class="receipt-meta-value">FY 2026–2027</span>
+              </div>
+              <div class="receipt-meta-item">
+                <span class="receipt-meta-label">Payment Channel</span>
+                <span class="receipt-meta-value">UPI (Ref: 9920418841)</span>
+              </div>
+            </div>
+
+            <!-- Highlighted Receipt Amount Row -->
+            <div class="receipt-amount-row">
+              <span class="receipt-amount-label">Total Amount Paid:</span>
+              <span class="receipt-amount-val">₹ 2,580.00</span>
+            </div>
+
+            <!-- Verification Stamp with Mini QR Code -->
+            <div class="receipt-verification-row">
+              <div class="verification-info">
+                <span style="font-size: 0.72rem; font-weight: 700; color: #38BDF8;">Tamper-Proof Digital Verification Stamp</span>
+                <span class="security-hash">SHA256: 8a7f9c2d1b4e60a3f890e29cb74102ff94a</span>
+                <span style="font-size: 0.68rem; color: var(--text-dim);">Legally valid digital receipt under IT Act 2000</span>
+              </div>
+              <!-- Mini Verification QR Code SVG Stamp -->
+              <div class="mini-qr-box" title="Digital verification stamp">
+                <svg viewBox="0 0 100 100" fill="#0F172A">
+                  <!-- Corner Finder 1 -->
+                  <rect x="5" y="5" width="28" height="28" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+                  <rect x="13" y="13" width="12" height="12" rx="2" fill="#0F172A"/>
+                  <!-- Corner Finder 2 -->
+                  <rect x="67" y="5" width="28" height="28" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+                  <rect x="75" y="13" width="12" height="12" rx="2" fill="#0F172A"/>
+                  <!-- Corner Finder 3 -->
+                  <rect x="5" y="67" width="28" height="28" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+                  <rect x="13" y="75" width="12" height="12" rx="2" fill="#0F172A"/>
+                  <!-- Data Matrix Dots -->
+                  <rect x="40" y="8" width="8" height="8" rx="1"/>
+                  <rect x="52" y="8" width="6" height="6" rx="1"/>
+                  <rect x="44" y="22" width="6" height="6" rx="1"/>
+                  <rect x="40" y="38" width="8" height="8" rx="1"/>
+                  <rect x="52" y="38" width="6" height="6" rx="1"/>
+                  <rect x="8" y="44" width="8" height="8" rx="1"/>
+                  <rect x="22" y="44" width="6" height="6" rx="1"/>
+                  <rect x="42" y="52" width="8" height="8" rx="1"/>
+                  <rect x="56" y="52" width="6" height="6" rx="1"/>
+                  <rect x="70" y="44" width="8" height="8" rx="1"/>
+                  <rect x="84" y="44" width="6" height="6" rx="1"/>
+                  <rect x="42" y="72" width="8" height="8" rx="1"/>
+                  <rect x="56" y="72" width="6" height="6" rx="1"/>
+                  <rect x="72" y="72" width="8" height="8" rx="1"/>
+                  <rect x="84" y="84" width="8" height="8" rx="1"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp sent toggle radio & confirmation toast -->
+          <input type="checkbox" id="wa-sent-toggle" class="sr-only">
+          <div class="wa-sent-toast">
+            ✓ Official PDF receipt sent to registered WhatsApp: +91 98450 22918!
+          </div>
+
+          <!-- Action Row (Download PDF + WhatsApp) -->
+          <div class="receipt-actions-row">
+            <a href="javascript:window.print()" class="btn-receipt-action btn-receipt-download" title="Print or save as official PDF">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="lang-en">Download PDF Receipt</span>
+              <span class="lang-kn">PDF ರಶೀದಿ ಡೌನ್‌ಲೋಡ್</span>
+            </a>
+
+            <label for="wa-sent-toggle" class="btn-receipt-action btn-receipt-whatsapp" title="Send copy to WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span class="lang-en">Send via WhatsApp</span>
+              <span class="lang-kn">WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ</span>
+            </label>
+          </div>
+
+          <!-- 1-Click Citizen Feedback Strip (Built-in Evaluation Metric) -->
+          <input type="radio" name="feedback_rating" id="rate-easy" class="sr-only">
+          <input type="radio" name="feedback_rating" id="rate-okay" class="sr-only">
+          <input type="radio" name="feedback_rating" id="rate-diff" class="sr-only">
+
+          <div class="feedback-box">
+            <div class="feedback-prompt">
+              <span class="lang-en">How easy was this compared to offline payment queues?</span>
+              <span class="lang-kn">ಕಚೇರಿಯ ಸಾಲಿನಲ್ಲಿ ನಿಲ್ಲುವುದಕ್ಕಿಂತ ಇದು ಎಷ್ಟು ಸುಲಭವಾಗಿತ್ತು?</span>
+            </div>
+            <div class="feedback-emojis-row">
+              <label for="rate-easy" class="feedback-btn" title="Rate: Very Easy">
+                <span>😊</span>
+                <span class="lang-en">Very Easy (&lt; 1 min)</span>
+                <span class="lang-kn">ಅತ್ಯಂತ ಸುಲಭ</span>
+              </label>
+              <label for="rate-okay" class="feedback-btn" title="Rate: Acceptable">
+                <span>😐</span>
+                <span class="lang-en">Okay</span>
+                <span class="lang-kn">ಸಾಧಾರಣ</span>
+              </label>
+              <label for="rate-diff" class="feedback-btn" title="Rate: Needs improvement">
+                <span>😟</span>
+                <span class="lang-en">Difficult</span>
+                <span class="lang-kn">ಕಷ್ಟಕರ</span>
+              </label>
+            </div>
+            <div class="feedback-recorded-msg">
+              ✓ Citizen response logged to VTU Impact Metrics: 98.6% Convenience Index recorded!
+            </div>
+          </div>
+
+          <!-- Reset / Demo Restart Link -->
+          <div style="text-align: center; margin-top: 14px;">
+            <label for="nav-s1" class="demo-restart-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span class="lang-en">Restart Prototype Demo (New Assessment)</span>
+              <span class="lang-kn">ಮರುಪ್ರಾರಂಭಿಸಿ (ಹೊಸ ತೆರಿಗೆ ಪಾವತಿ)</span>
+            </label>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- ====================================================================
+         SCREEN 3: UNIFIED DIGITAL PAYMENT MODAL (OVERLAY VIEW)
+         ==================================================================== -->
+    <div class="payment-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="payment-modal">
+        <!-- Pure CSS Payment Method Switcher Radios -->
+        <input type="radio" name="pay_tab" id="pay-method-qr" class="sr-only" checked>
+        <input type="radio" name="pay_tab" id="pay-method-vpa" class="sr-only">
+        <input type="radio" name="pay_tab" id="pay-method-net" class="sr-only">
+
+        <!-- Modal Top Bar -->
+        <div class="modal-header-row">
+          <div class="modal-title-wrap">
+            <div class="modal-badge-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="modal-title" id="modal-title">
+              <span class="lang-en">Unified Payment Gateway</span>
+              <span class="lang-kn">ಏಕೀಕೃತ ಪಾವತಿ ಗೇಟ್‌ವೇ</span>
+            </h3>
+          </div>
+          <!-- Close Modal (Returns to Screen 2) -->
+          <label for="nav-s2" class="btn-close-modal" title="Cancel and return to summary">✕</label>
+        </div>
+
+        <!-- Payable Amount & Session Timer Strip -->
+        <div class="modal-amount-strip">
+          <div>
+            <div class="modal-payable-label">
+              <span class="lang-en">Amount to Pay</span>
+              <span class="lang-kn">ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ</span>
+            </div>
+            <div class="modal-payable-val">₹ 2,580.00</div>
+          </div>
+          <div class="session-timer-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>04:59</span>
+          </div>
+        </div>
+
+        <!-- Method Selector Tabs -->
+        <div class="pay-methods-tabs" role="tablist">
+          <label for="pay-method-qr" class="pay-tab-btn" role="tab">
+            <span class="lang-en">Scan UPI QR</span>
+            <span class="lang-kn">UPI QR ಸ್ಕ್ಯಾನ್</span>
+          </label>
+          <label for="pay-method-vpa" class="pay-tab-btn" role="tab">
+            <span class="lang-en">Enter UPI ID</span>
+            <span class="lang-kn">UPI ID ಹಾಕಿ</span>
+          </label>
+          <label for="pay-method-net" class="pay-tab-btn" role="tab">
+            <span class="lang-en">Net Banking</span>
+            <span class="lang-kn">ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್</span>
+          </label>
+        </div>
+
+        <!-- Method 1: Scan UPI QR Panel (Active Default) -->
+        <div class="pay-tab-panel pay-panel-qr">
+          <div class="qr-container-box">
+            <!-- Dynamic Vector UPI QR Code -->
+            <svg class="qr-svg" viewBox="0 0 120 120" fill="#0F172A">
+              <!-- Corner Finder 1 (Top Left) -->
+              <rect x="5" y="5" width="34" height="34" rx="4" fill="none" stroke="#0F172A" stroke-width="7"/>
+              <rect x="15" y="15" width="14" height="14" rx="2" fill="#0F172A"/>
+
+              <!-- Corner Finder 2 (Top Right) -->
+              <rect x="81" y="5" width="34" height="34" rx="4" fill="none" stroke="#0F172A" stroke-width="7"/>
+              <rect x="91" y="15" width="14" height="14" rx="2" fill="#0F172A"/>
+
+              <!-- Corner Finder 3 (Bottom Left) -->
+              <rect x="5" y="81" width="34" height="34" rx="4" fill="none" stroke="#0F172A" stroke-width="7"/>
+              <rect x="15" y="91" width="14" height="14" rx="2" fill="#0F172A"/>
+
+              <!-- Data Pixels & Patterns -->
+              <rect x="46" y="8" width="8" height="8" rx="1.5"/>
+              <rect x="62" y="8" width="8" height="8" rx="1.5"/>
+              <rect x="46" y="24" width="8" height="8" rx="1.5"/>
+              <rect x="62" y="24" width="8" height="8" rx="1.5"/>
+              
+              <rect x="8" y="46" width="8" height="8" rx="1.5"/>
+              <rect x="24" y="46" width="8" height="8" rx="1.5"/>
+              <rect x="8" y="62" width="8" height="8" rx="1.5"/>
+              <rect x="24" y="62" width="8" height="8" rx="1.5"/>
+
+              <rect x="88" y="46" width="8" height="8" rx="1.5"/>
+              <rect x="104" y="46" width="8" height="8" rx="1.5"/>
+              <rect x="88" y="62" width="8" height="8" rx="1.5"/>
+              <rect x="104" y="62" width="8" height="8" rx="1.5"/>
+
+              <rect x="46" y="88" width="8" height="8" rx="1.5"/>
+              <rect x="62" y="88" width="8" height="8" rx="1.5"/>
+              <rect x="46" y="104" width="8" height="8" rx="1.5"/>
+              <rect x="62" y="104" width="8" height="8" rx="1.5"/>
+              
+              <rect x="88" y="88" width="8" height="8" rx="1.5"/>
+              <rect x="104" y="104" width="8" height="8" rx="1.5"/>
+            </svg>
+
+            <!-- Centered UPI Badge -->
+            <div class="qr-upi-center-badge">
+              <svg width="28" height="14" viewBox="0 0 50 20" fill="none">
+                <path d="M5 2L15 10L5 18H0L10 10L0 2H5Z" fill="#097939"/>
+                <path d="M18 2L28 10L18 18H13L23 10L13 2H18Z" fill="#ED7524"/>
+                <text x="32" y="14" font-family="sans-serif" font-weight="900" font-size="11" fill="#0F172A">UPI</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="qr-meta">
+            <span>Payee: <strong>KMC-REVENUE@sbi</strong></span> • Ref: <strong>PID20268841</strong>
+          </div>
+
+          <!-- Supported UPI Apps Badges -->
+          <div class="upi-apps-row">
+            <span class="upi-app-badge">GPay</span>
+            <span class="upi-app-badge">PhonePe</span>
+            <span class="upi-app-badge">Paytm</span>
+            <span class="upi-app-badge">BHIM</span>
+            <span class="upi-app-badge">Cred</span>
+          </div>
+        </div>
+
+        <!-- Method 2: Enter UPI ID Panel -->
+        <div class="pay-tab-panel pay-panel-vpa">
+          <div class="vpa-form">
+            <label class="form-label" for="vpa-input">Virtual Payment Address (VPA)</label>
+            <div class="input-container">
+              <input type="text" id="vpa-input" class="glass-input" style="padding-left: 14px;" value="citizen@okhdfcbank" placeholder="e.g. mobile@upi">
+            </div>
+            <p class="vpa-note">A payment collection request of ₹ 2,580.00 will be pushed to your UPI app.</p>
+          </div>
+        </div>
+
+        <!-- Method 3: Net Banking Panel -->
+        <div class="pay-tab-panel pay-panel-net">
+          <div class="banks-grid">
+            <div class="bank-option">State Bank of India</div>
+            <div class="bank-option">HDFC Bank</div>
+            <div class="bank-option">Canara Bank</div>
+            <div class="bank-option">ICICI Bank</div>
+            <div class="bank-option">Axis Bank</div>
+            <div class="bank-option">Bank of Baroda</div>
+          </div>
+        </div>
+
+        <!-- Live Presentation Simulation Trigger Button -->
+        <label for="nav-s4" class="btn-simulate-success" role="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span class="lang-en">Simulate Payment Success (Demo Flow) →</span>
+          <span class="lang-kn">ಯಶಸ್ವಿ ಪಾವತಿಯನ್ನು ಸಿಮ್ಯುಲೇಟ್ ಮಾಡಿ →</span>
+        </label>
+        <div class="demo-cue">Click to demonstrate instant end-to-end receipt generation for evaluation</div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         VTU PROJECT SCOPE & SDG ALIGNMENT MODAL (PURE CSS OVERLAY)
+         ==================================================================== -->
+    <div class="vtu-info-modal-backdrop" role="dialog" aria-modal="true">
+      <div class="vtu-info-modal">
+        <div class="vtu-modal-header">
+          <div>
+            <h2 class="vtu-badge-title">VTU Academic Curriculum Alignment</h2>
+            <div class="vtu-badge-sub">Course: Community Project / Societal Project (1BCP308) • Sl. No. 21</div>
+          </div>
+          <label for="toggle-vtu-modal" class="btn-close-modal" title="Close details">✕</label>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+          <strong>Topic:</strong> House Tax Collection Through Digital Media. This glassmorphism prototype addresses the civic barrier of physical queues and paper tax registers in municipal and Gram Panchayat administrations by delivering an accessible 60-second digital collection workflow.
+        </p>
+
+        <!-- Mapped SDGs Section -->
+        <h3 class="vtu-section-title">Mapped Sustainable Development Goals (SDGs)</h3>
+        <div class="vtu-grid-sdg">
+          <div class="sdg-badge-card">
+            <div class="sdg-num">SDG 9</div>
+            <div style="font-weight: 700; color: var(--text-white); margin-bottom: 2px;">Industry, Innovation & Infra</div>
+            <div class="sdg-desc">Building resilient Digital Public Infrastructure (DPI) with UPI integration and accessible web design for local civic bodies.</div>
+          </div>
+          <div class="sdg-badge-card">
+            <div class="sdg-num">SDG 11</div>
+            <div style="font-weight: 700; color: var(--text-white); margin-bottom: 2px;">Sustainable Cities & Communities</div>
+            <div class="sdg-desc">Transparent Solid Waste Cess collection and timely revenue mobilization for municipal development.</div>
+          </div>
+          <div class="sdg-badge-card">
+            <div class="sdg-num">SDG 16</div>
+            <div style="font-weight: 700; color: var(--text-white); margin-bottom: 2px;">Peace, Justice & Strong Institutions</div>
+            <div class="sdg-desc">Zero manual cash handling, immutable SHA-256 verification stamps, and 100% auditable digital receipts.</div>
+          </div>
+        </div>
+
+        <!-- Mapped POs Section -->
+        <h3 class="vtu-section-title">Mapped Program Outcomes (POs)</h3>
+        <div class="vtu-po-list">
+          <span class="po-tag" title="Problem Analysis">PO2: Problem Analysis</span>
+          <span class="po-tag" title="Design/Development of Solutions">PO3: Solution Design</span>
+          <span class="po-tag" title="Conduct Investigations">PO4: Citizen Surveys</span>
+          <span class="po-tag" title="Modern Tool Usage">PO5: Modern Web Tools</span>
+          <span class="po-tag" title="Communication">PO10: Bilingual Communication</span>
+          <span class="po-tag" title="Project Management & Finance">PO11: Revenue Mobilization</span>
+        </div>
+
+        <!-- Course Outcomes & Measurable Metrics Table -->
+        <h3 class="vtu-section-title">Measurable Evaluation Outcomes</h3>
+        <table class="vtu-metrics-table">
+          <thead>
+            <tr>
+              <th>Evaluation Parameter</th>
+              <th>Traditional Offline Method</th>
+              <th>E-Tax Connect Digital Prototype</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Average Citizen Time</td>
+              <td>60–120 minutes (Travel + Queue)</td>
+              <td>&lt; 60 seconds (Instant UPI Settlement)</td>
+            </tr>
+            <tr>
+              <td>Paper Consumption</td>
+              <td>Triplicate paper registers & receipts</td>
+              <td>Zero paper (Digital PDF / WhatsApp E-Receipt)</td>
+            </tr>
+            <tr>
+              <td>Early-Bird Incentive Awareness</td>
+              <td>Often missed due to lack of notice</td>
+              <td>Explicit 5% discount banner on dashboard</td>
+            </tr>
+            <tr>
+              <td>Citizen Usability Metric</td>
+              <td>No automated feedback collection</td>
+              <td>Integrated 1-click sentiment & rating logging</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         FOOTER STRIP
+         ==================================================================== -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>© 2026 E-Tax Connect. Directorate of Municipal Administration.</span>
+        <span>•</span>
+        <span>Developed for VTU 1BCP308 Community Project</span>
+      </div>
+      <div class="footer-right">
+        <label for="toggle-vtu-modal" class="footer-link">SDG & PO Mapping</label>
+        <span>•</span>
+        <label for="toggle-lang" class="footer-link">English / ಕನ್ನಡ</label>
+        <span>•</span>
+        <label for="nav-s1" class="footer-link">New Search</label>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
